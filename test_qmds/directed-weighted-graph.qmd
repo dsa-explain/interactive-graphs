@@ -231,6 +231,131 @@ A directed weighted graph combines both ideas: each edge has a direction and a n
 
 An example of a directed weighted graph is a flight map, where the edges represent flights and the weights represent the cost of the flight. The cost from `A` to `B` may be different than the cost from `B` to `A`, and there may not even be a flight in one direction.
 
+## Directed Graph Sandbox
+
+Write Python code to create a directed, weighted graph. Run the code to update the visualization.
+
+```{python}
+#| echo: false
+default_python_code = """
+G = nx.DiGraph()
+G.add_node("Bob")
+G.add_node("Carol")
+G.add_node("Eve")
+G.add_node("Frank")
+G.add_edge("Eve", "Bob", weight = 3)
+G.add_edge("Bob", "Eve", weight = 4)
+G.add_edge("Eve", "Frank", weight = 1)
+G.add_edge("Carol", "Eve", weight = 2)
+
+"""
+
+ojs_define(sb_default_code = default_python_code)
+```
+
+```{=html}
+<div class="panel-grid">
+  <div class="panel">
+    <div class="graph-widget__panel" id="python-editor-root">
+      <h3>Python code</h3>
+      <textarea id="python-editor-1" data-role="python-editor" rows="14"></textarea>
+      <div class="graph-widget__row">
+        <button data-role="run-code">Run Python</button>
+        <button data-role="reset-code" class="secondary">Reset code</button>
+      </div>
+      <div data-role="status" class="graph-widget__status"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">Sandbox</div>
+    <div class="panel">
+      <div id="sandbox-graph"></div>
+    </div>
+  </div>
+</div>
+```
+
+```{=html}
+<link rel="stylesheet" href="./css/graph.css">
+<link rel="stylesheet" href="./css/styles.css">
+```
+
+```{ojs}
+//| echo: false
+import { PyGraphEngine } from "./js/py-graph-engine.js";
+import { PythonEditorInput } from "./js/python-editor-input.js";
+
+sandboxData = ({ nodes: [], edges: [] });
+sandboxEngine = new GraphEngine(sandboxData, { directed: true });
+```
+
+```{ojs}
+//| echo: false
+sandboxView = mountGraphView(sandboxEngine, document.querySelector("#sandbox-graph"), {
+  width: 760,
+  height: 460,
+  showToolbar: false,
+  interactive: false,
+  showDefaultWeights: true,
+});
+```
+
+```{ojs}
+//| echo: false
+setupEditor = (() => {
+  let editor = document.querySelector("[data-role='python-editor']");
+  if (editor) {
+    editor.value = sb_default_code;
+  }
+
+  let pyEngine = new PyGraphEngine({});
+  let graphDisplayAdapter = {
+    setGraph(graphJSON) {
+      for (const id of Array.from(sandboxEngine.nodes.keys())) {
+        sandboxEngine.deleteNode(id);
+      }
+      for (const n of graphJSON.nodes || []) {
+        sandboxEngine.addNode({ id: n.id, label: n.label ?? n.id });
+      }
+      for (const e of graphJSON.edges || []) {
+        if (!sandboxEngine.nodes.has(e.source)) sandboxEngine.addNode({ id: e.source, label: e.source });
+        if (!sandboxEngine.nodes.has(e.target)) sandboxEngine.addNode({ id: e.target, label: e.target });
+        sandboxEngine.addEdge({
+          source: e.source,
+          target: e.target,
+          label: e.label ?? "",
+          weight: e.weight !== undefined ? e.weight : 1,
+        });
+      }
+    },
+    toJSON() {
+      const snap = sandboxEngine.snapshot();
+      return {
+        nodes: snap.nodes.map((n) => ({ id: n.id, label: n.label })),
+        edges: snap.edges.map((e) => ({
+          source: e.source,
+          target: e.target,
+          label: e.label,
+          weight: e.weight,
+        })),
+      };
+    },
+  };
+
+  let pythonRoot = document.querySelector("#python-editor-root");
+  let pythonInput = PythonEditorInput.mount(pythonRoot, {
+    graphDisplay: graphDisplayAdapter,
+    engine: pyEngine,
+  });
+  pythonInput.start();
+
+  return pythonInput;
+})();
+```
+
+
+
 ## Check your understanding: shortest path
 
 From the previous page, you are familar with graph traversal. You already know that a shortest path connects two nodes using the fewest edges. When edges have weights, "shortest" instead means the valid path whose edge weights have the smallest total. Remember that you may only follow an edge in the direction of its arrow.

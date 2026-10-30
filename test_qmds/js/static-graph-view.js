@@ -124,6 +124,14 @@ export function mountStaticGraphView(container, data, options = {}) {
     clamp();
   }
 
+  function edgeLabelPosition(d) {
+    const targetPosition = directed ? 0.72 : 0.5;
+    return {
+      x: d.source.x + (d.target.x - d.source.x) * targetPosition,
+      y: d.source.y + (d.target.y - d.source.y) * targetPosition - 6,
+    };
+  }
+
   const edgeSel = edgeLayer
     .selectAll("g.gv-edge")
     .data(simLinks, (d) => d.id)
@@ -145,8 +153,8 @@ export function mountStaticGraphView(container, data, options = {}) {
     .append("text")
     .attr("class", "gv-edge-label")
     .attr("text-anchor", "middle")
-    .attr("x", (d) => (d.source.x + d.target.x) / 2)
-    .attr("y", (d) => (d.source.y + d.target.y) / 2 - 6)
+    .attr("x", (d) => edgeLabelPosition(d).x)
+    .attr("y", (d) => edgeLabelPosition(d).y)
     .text((d) => {
       if (d.label && d.label !== "") {
         return d.weight !== undefined && d.weight !== null && d.weight !== 1

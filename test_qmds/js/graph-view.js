@@ -103,13 +103,15 @@ function openPromptModal({
 /**
  * @param {import("./graph-engine.js").GraphEngine} engine
  * @param {HTMLElement} container
- * @param {{width?: number, height?: number, showToolbar?: boolean, caption?: string, highlightNeighbours?: boolean}} options
+ * @param {{width?: number, height?: number, showToolbar?: boolean, caption?: string, highlightNeighbours?: boolean, interactive?: boolean, showDefaultWeights?: boolean}} options
  */
 export function mountGraphView(engine, container, options = {}) {
   const width = options.width ?? 520;
   const height = options.height ?? 440;
   const showToolbar = options.showToolbar ?? true;
   const highlightNeighbours = options.highlightNeighbours ?? false;
+  const interactive = options.interactive ?? true;
+  const showDefaultWeights = options.showDefaultWeights ?? false;
 
   container.innerHTML = "";
   container.classList.add("gv-root");
@@ -362,7 +364,7 @@ export function mountGraphView(engine, container, options = {}) {
   const nodeLayer = svg.append("g").attr("class", "gv-node-layer");
 
   svg.on("click", (event) => {
-    if (event.target === svg.node()) {
+    if (interactive && event.target === svg.node()) {
       engine.clearSelection();
     }
   });
@@ -472,19 +474,20 @@ export function mountGraphView(engine, container, options = {}) {
       .attr("marker-end", engine.directed ? "url(#gv-arrow)" : null)
       .on("click", (event, d) => {
         event.stopPropagation();
+        if (!interactive) return;
         if (addEdgeMode) return;
         engine.select("edge", d.id);
       });
     merged.select("text").text((d) => {
       if (d.label && d.label !== "") {
-        return d.weight !== undefined && d.weight !== null && d.weight !== 1
+        return d.weight !== undefined && d.weight !== null && (d.weight !== 1 || showDefaultWeights)
           ? `${d.label} (${d.weight})`
           : d.label;
       }
-      return d.weight !== undefined && d.weight !== null && d.weight !== 1
+      return d.weight !== undefined && d.weight !== null && (d.weight !== 1 || showDefaultWeights)
         ? String(d.weight)
         : "";
-    });
+    }).attr("x", (d) => edgeLabelPosition(d).x).attr("y", (d) => edgeLabelPosition(d).y);
   }
 
   function drawNodes(snapshot) {
@@ -495,7 +498,8 @@ export function mountGraphView(engine, container, options = {}) {
     const sel = nodeLayer.selectAll("g.gv-node").data([...simNodes.values()], (d) => d.id);
     sel.exit().remove();
 
-    const enter = sel.enter().append("g").attr("class", "gv-node").call(drag(simulation));
+    const enter = sel.enter().append("g").attr("class", "gv-node");
+    enter.call(drag(simulation));
     enter.append("circle").attr("r", 20);
     enter.append("text").attr("class", "gv-node-label").attr("text-anchor", "middle").attr("dy", "0.32em");
 
@@ -517,6 +521,7 @@ export function mountGraphView(engine, container, options = {}) {
 
     merged.on("click", (event, d) => {
       event.stopPropagation();
+      if (!interactive) return;
       if (addEdgeMode) {
         if (!pendingEdgeSource) {
           pendingEdgeSource = d.id;
@@ -587,13 +592,21 @@ export function mountGraphView(engine, container, options = {}) {
     edgeLayer
       .selectAll("g.gv-edge")
       .select("text")
-      .attr("x", (d) => (d.source.x + d.target.x) / 2)
-      .attr("y", (d) => (d.source.y + d.target.y) / 2 - 6);
+      .attr("x", (d) => edgeLabelPosition(d).x)
+      .attr("y", (d) => edgeLabelPosition(d).y);
     nodeLayer.selectAll("g.gv-node").attr("transform", (d) => {
       d.x = Math.max(pad, Math.min(width - pad, d.x));
       d.y = Math.max(pad, Math.min(height - pad, d.y));
       return `translate(${d.x},${d.y})`;
     });
+  }
+
+  function edgeLabelPosition(d) {
+    const targetPosition = engine.directed ? 0.72 : 0.5;
+    return {
+      x: d.source.x + (d.target.x - d.source.x) * targetPosition,
+      y: d.source.y + (d.target.y - d.source.y) * targetPosition - 6,
+    };
   }
 
   function drag(sim) {
