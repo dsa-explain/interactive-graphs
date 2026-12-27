@@ -10,3 +10,4 @@ subtitle: "An interactive tour of graphs and the ways we represent them"
 - **[Traversal Strategies](test_qmds/graph-traversal-2.qmd)** -- Explore a graph using different traversal strategies.
 - **[Graph Connectivity](test_qmds/count-islands.qmd)** -- Practice question count the number of islands in a graph.
 - **[Directed and Weighted Graph](test_qmds/directed-weighted-graph.qmd)** -- Learn how direction and edge weights change graph interpretation.
+- **[Graph Applications](test_qmds/graph-applications.qmd)** -- Learn how graphs are used in real-world applications.
