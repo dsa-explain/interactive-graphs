@@ -26,6 +26,12 @@ Lab. Each link opens the activity or question in the web text.
       <button type="button" class="tag-filter-button tag-connectivity" data-tag="connectivity" aria-pressed="false">Connectivity</button>
       <button type="button" class="tag-filter-button tag-search" data-tag="search" aria-pressed="false">Search</button>
       <button type="button" class="tag-filter-button tag-directed-graphs" data-tag="directed-graphs" aria-pressed="false">Directed graphs</button>
+      <button type="button" class="tag-filter-button tag-bfs" data-tag="bfs" aria-pressed="false">BFS</button>
+      <button type="button" class="tag-filter-button tag-dfs" data-tag="dfs" aria-pressed="false">DFS</button>
+      <button type="button" class="tag-filter-button tag-weighted-graphs" data-tag="weighted-graphs" aria-pressed="false">Weighted graphs</button>
+      <button type="button" class="tag-filter-button tag-adjacency-matrices" data-tag="adjacency-matrices" aria-pressed="false">Adjacency matrices</button>
+      <button type="button" class="tag-filter-button tag-cycles" data-tag="cycles" aria-pressed="false">Cycles</button>
+      <button type="button" class="tag-filter-button tag-applications" data-tag="applications" aria-pressed="false">Applications</button>
     </div>
   </fieldset>
   <button type="button" id="clear-tag-filters" class="clear-tag-filters" disabled>Clear selection</button>
@@ -61,10 +67,195 @@ Lab. Each link opens the activity or question in the web text.
     <p class="topic-tags"><span class="topic-tag">Neighbours</span><span class="topic-tag">Directed graphs</span></p>
     <p><a href="test_qmds/directed-weighted-graph.qmd#directed-neighbours">Identify the outgoing neighbours of a node</a>.</p>
   </article>
-  <article class="question-card" data-order="5" data-tags="directed-graphs search">
+  <article class="question-card" data-order="5" data-tags="directed-graphs search weighted-graphs">
     <h3>Find a weighted shortest path</h3>
-    <p class="topic-tags"><span class="topic-tag">Directed graphs</span><span class="topic-tag">Search</span></p>
-    <p><a href="test_qmds/directed-weighted-graph.qmd#shortest-path-question">Choose the shortest path from A to D</a>.</p>
+    <p class="topic-tags"><span class="topic-tag">Directed graphs</span><span class="topic-tag">Search</span><span class="topic-tag">Weighted graphs</span></p>
+    <p><a href="test_qmds/directed-weighted-graph.qmd#check-your-understanding-shortest-path">Choose the shortest path from A to D</a>.</p>
+  </article>
+  <article class="question-card" data-order="6" data-tags="undirected-graphs">
+    <h3>Build a graph</h3>
+    <p class="topic-tags"><span class="topic-tag">Undirected graphs</span></p>
+    <p><a href="test_qmds/sandbox.qmd">Add, edit and delete nodes and edges with the toolbar</a>.</p>
+  </article>
+  <article class="question-card" data-order="7" data-tags="coding">
+    <h3>Build a graph in Python</h3>
+    <p class="topic-tags"><span class="topic-tag">Coding</span></p>
+    <p><a href="test_qmds/coding_sandbox.qmd">Edit the Python code and run it to redraw the graph</a>.</p>
+  </article>
+  <article class="question-card" data-order="8" data-tags="adjacency-lists neighbours">
+    <h3>Explore adjacency lists</h3>
+    <p class="topic-tags"><span class="topic-tag">Adjacency lists</span><span class="topic-tag">Neighbours</span></p>
+    <p><a href="test_qmds/graph-representation.qmd#adjacency-list">Select a node and compare its row with the full adjacency list</a>.</p>
+  </article>
+  <article class="question-card" data-order="9" data-tags="adjacency-matrices neighbours">
+    <h3>Explore adjacency matrices</h3>
+    <p class="topic-tags"><span class="topic-tag">Adjacency matrices</span><span class="topic-tag">Neighbours</span></p>
+    <p><a href="test_qmds/graph-representation.qmd#adjacency-matrix">Compare a node's neighbours with its matrix row and column</a>.</p>
+  </article>
+  <article class="question-card" data-order="10" data-tags="coding directed-graphs weighted-graphs">
+    <h3>Code a directed graph</h3>
+    <p class="topic-tags"><span class="topic-tag">Coding</span><span class="topic-tag">Directed graphs</span><span class="topic-tag">Weighted graphs</span></p>
+    <p><a href="test_qmds/directed-weighted-graph.qmd#directed-graph-sandbox">Write Python to create a directed graph with weighted edges</a>.</p>
+  </article>
+  <article class="question-card" data-order="11" data-tags="directed-graphs weighted-graphs search cycles">
+    <h3>When does a shortest path stop existing?</h3>
+    <p class="topic-tags"><span class="topic-tag">Directed graphs</span><span class="topic-tag">Weighted graphs</span><span class="topic-tag">Search</span><span class="topic-tag">Cycles</span></p>
+    <p><a href="test_qmds/directed-weighted-graph.qmd#student-exercise-when-no-shortest-path-exists">Choose a weight for the edge from B to C that makes a shortest path impossible</a>.</p>
+  </article>
+  <article class="question-card" data-order="12" data-tags="search neighbours">
+    <h3>Trace a graph traversal</h3>
+    <p class="topic-tags"><span class="topic-tag">Search</span><span class="topic-tag">Neighbours</span></p>
+    <p><a href="test_qmds/graph-traversal.qmd#walking-through-a-traversal">Step through the traversal and track which nodes remain to visit</a>.</p>
+  </article>
+  <article class="question-card" data-order="13" data-tags="search connectivity neighbours">
+    <h3>Trace heat through the vents</h3>
+    <p class="topic-tags"><span class="topic-tag">Search</span><span class="topic-tag">Connectivity</span><span class="topic-tag">Neighbours</span></p>
+    <p><a href="test_qmds/graph-traversal.qmd#exercise-heat-spread">Determine whether heat can reach room P from the cafeteria</a>.</p>
+  </article>
+  <article class="question-card" data-order="14" data-tags="coding search connectivity">
+    <h3>Implement the heat search</h3>
+    <p class="topic-tags"><span class="topic-tag">Coding</span><span class="topic-tag">Search</span><span class="topic-tag">Connectivity</span></p>
+    <p><a href="test_qmds/graph-traversal.qmd#heat-code-blocks">Arrange the five steps of the traversal loop</a>.</p>
+  </article>
+  <article class="question-card" data-order="15" data-tags="coding connectivity search">
+    <h3>Find rooms affected by a leak</h3>
+    <p class="topic-tags"><span class="topic-tag">Coding</span><span class="topic-tag">Connectivity</span><span class="topic-tag">Search</span></p>
+    <p><a href="test_qmds/graph-traversal.qmd#danger-editor">List every room connected to the admin room through the vents</a>.</p>
+  </article>
+  <article class="question-card" data-order="16" data-tags="search dfs">
+    <h3>Explore one branch at a time</h3>
+    <p class="topic-tags"><span class="topic-tag">Search</span><span class="topic-tag">DFS</span></p>
+    <p><a href="test_qmds/graph-traversal-2.qmd#strategy-1">Choose the room order for a depth-first search for the admin room</a>.</p>
+  </article>
+  <article class="question-card" data-order="17" data-tags="search bfs">
+    <h3>Explore level by level</h3>
+    <p class="topic-tags"><span class="topic-tag">Search</span><span class="topic-tag">BFS</span></p>
+    <p><a href="test_qmds/graph-traversal-2.qmd#strategy-2">Choose the room order for a breadth-first search for the admin room</a>.</p>
+  </article>
+  <article class="question-card" data-order="18" data-tags="coding search dfs">
+    <h3>Implement depth-first search</h3>
+    <p class="topic-tags"><span class="topic-tag">Coding</span><span class="topic-tag">Search</span><span class="topic-tag">DFS</span></p>
+    <p><a href="test_qmds/graph-traversal-2.qmd#implement-in-code">Arrange the code blocks to explore one path before backtracking</a>.</p>
+  </article>
+  <article class="question-card" data-order="19" data-tags="coding search bfs">
+    <h3>Implement breadth-first search</h3>
+    <p class="topic-tags"><span class="topic-tag">Coding</span><span class="topic-tag">Search</span><span class="topic-tag">BFS</span></p>
+    <p><a href="test_qmds/graph-traversal-2.qmd#heat-code-blocks-2">Arrange the code blocks to visit rooms level by level</a>.</p>
+  </article>
+  <article class="question-card" data-order="20" data-tags="search bfs dfs">
+    <h3>Compare traversal orders</h3>
+    <p class="topic-tags"><span class="topic-tag">Search</span><span class="topic-tag">BFS</span><span class="topic-tag">DFS</span></p>
+    <p><a href="test_qmds/graph-traversal-2.qmd#exercise-find-bfs-and-dfs-traversal-orders">Trace BFS and DFS from each highlighted start node</a>.</p>
+  </article>
+  <article class="question-card" data-order="21" data-tags="search bfs dfs">
+    <h3>Test traversal on your own graph</h3>
+    <p class="topic-tags"><span class="topic-tag">Search</span><span class="topic-tag">BFS</span><span class="topic-tag">DFS</span></p>
+    <p><a href="test_qmds/graph-traversal-2.qmd#diy">Build a graph and predict both traversal orders</a>.</p>
+  </article>
+  <article class="question-card" data-order="22" data-tags="neighbours undirected-graphs">
+    <h3>Identify grid neighbours</h3>
+    <p class="topic-tags"><span class="topic-tag">Neighbours</span><span class="topic-tag">Undirected graphs</span></p>
+    <p><a href="test_qmds/traversal-undirected-practice.qmd">Determine which cells are neighbours of a grid cell</a>.</p>
+  </article>
+  <article class="question-card" data-order="23" data-tags="coding neighbours undirected-graphs">
+    <h3>Find valid moves in a maze</h3>
+    <p class="topic-tags"><span class="topic-tag">Coding</span><span class="topic-tag">Neighbours</span><span class="topic-tag">Undirected graphs</span></p>
+    <p><a href="test_qmds/traversal-undirected-practice.qmd#find-valid-neighbours">Assemble the function that returns adjacent coins</a>.</p>
+  </article>
+  <article class="question-card" data-order="24" data-tags="coding search bfs">
+    <h3>Traverse a maze with a queue</h3>
+    <p class="topic-tags"><span class="topic-tag">Coding</span><span class="topic-tag">Search</span><span class="topic-tag">BFS</span></p>
+    <p><a href="test_qmds/traversal-undirected-practice.qmd#bfs-queue">Use BFS to track distances from the start</a>.</p>
+  </article>
+  <article class="question-card" data-order="25" data-tags="coding search dfs">
+    <h3>Traverse a maze with a stack</h3>
+    <p class="topic-tags"><span class="topic-tag">Coding</span><span class="topic-tag">Search</span><span class="topic-tag">DFS</span></p>
+    <p><a href="test_qmds/traversal-undirected-practice.qmd#dfs-stack">Use an explicit stack to explore the maze</a>.</p>
+  </article>
+  <article class="question-card" data-order="26" data-tags="coding search dfs">
+    <h3>Use recursive DFS</h3>
+    <p class="topic-tags"><span class="topic-tag">Coding</span><span class="topic-tag">Search</span><span class="topic-tag">DFS</span></p>
+    <p><a href="test_qmds/traversal-undirected-practice.qmd#exercise-dfs-using-recursion">Replace the explicit stack with recursive calls</a>.</p>
+  </article>
+  <article class="question-card" data-order="27" data-tags="coding connectivity neighbours">
+    <h3>Flood fill</h3>
+    <p class="topic-tags"><span class="topic-tag">Coding</span><span class="topic-tag">Connectivity</span><span class="topic-tag">Neighbours</span></p>
+    <p><a href="test_qmds/traversal-undirected-practice.qmd#exercise-flood-fill">Write a function to recolour a connected region</a>.</p>
+  </article>
+  <article class="question-card" data-order="28" data-tags="coding directed-graphs neighbours">
+    <h3>Find the rover's next moves</h3>
+    <p class="topic-tags"><span class="topic-tag">Coding</span><span class="topic-tag">Directed graphs</span><span class="topic-tag">Neighbours</span></p>
+    <p><a href="test_qmds/directed-traversal.qmd#q1-get_neighbours">Build a function that returns valid neighbouring cells</a>.</p>
+  </article>
+  <article class="question-card" data-order="29" data-tags="coding directed-graphs search bfs">
+    <h3>Find the shortest rover route</h3>
+    <p class="topic-tags"><span class="topic-tag">Coding</span><span class="topic-tag">Directed graphs</span><span class="topic-tag">Search</span><span class="topic-tag">BFS</span></p>
+    <p><a href="test_qmds/directed-traversal.qmd#q2-shortest-path">Choose a search algorithm and assemble the BFS code</a>.</p>
+  </article>
+  <article class="question-card" data-order="30" data-tags="coding directed-graphs search">
+    <h3>Count rover routes</h3>
+    <p class="topic-tags"><span class="topic-tag">Coding</span><span class="topic-tag">Directed graphs</span><span class="topic-tag">Search</span></p>
+    <p><a href="test_qmds/directed-traversal.qmd#task-2">Write code to count the possible paths through the grid</a>.</p>
+  </article>
+  <article class="question-card" data-order="31" data-tags="cycles undirected-graphs">
+    <h3>Recognize undirected cycles</h3>
+    <p class="topic-tags"><span class="topic-tag">Cycles</span><span class="topic-tag">Undirected graphs</span></p>
+    <p><a href="test_qmds/graph-cycles.qmd#undirected-cycles">Decide whether a path forms a cycle</a>.</p>
+  </article>
+  <article class="question-card" data-order="32" data-tags="cycles undirected-graphs search">
+    <h3>Trace cycle detection</h3>
+    <p class="topic-tags"><span class="topic-tag">Cycles</span><span class="topic-tag">Undirected graphs</span><span class="topic-tag">Search</span></p>
+    <p><a href="test_qmds/graph-cycles.qmd#undirected-cycle-quiz">Work through the steps for finding an undirected cycle</a>.</p>
+  </article>
+  <article class="question-card" data-order="33" data-tags="coding cycles undirected-graphs">
+    <h3>Detect an undirected cycle in code</h3>
+    <p class="topic-tags"><span class="topic-tag">Coding</span><span class="topic-tag">Cycles</span><span class="topic-tag">Undirected graphs</span></p>
+    <p><a href="test_qmds/graph-cycles.qmd#find-cycle-blocks">Arrange the blocks inside the cycle detection loop</a>.</p>
+  </article>
+  <article class="question-card" data-order="34" data-tags="cycles directed-graphs dfs">
+    <h3>Trace three-colour DFS</h3>
+    <p class="topic-tags"><span class="topic-tag">Cycles</span><span class="topic-tag">Directed graphs</span><span class="topic-tag">DFS</span></p>
+    <p><a href="test_qmds/graph-cycles.qmd#directed-cycle-walkthrough">Follow the changes in node colours during a directed search</a>.</p>
+  </article>
+  <article class="question-card" data-order="35" data-tags="cycles directed-graphs dfs">
+    <h3>Simulate directed cycle detection</h3>
+    <p class="topic-tags"><span class="topic-tag">Cycles</span><span class="topic-tag">Directed graphs</span><span class="topic-tag">DFS</span></p>
+    <p><a href="test_qmds/graph-cycles.qmd#directed-cycle-sandbox">Choose a starting node and mark nodes as you explore</a>.</p>
+  </article>
+  <article class="question-card" data-order="36" data-tags="coding cycles directed-graphs dfs">
+    <h3>Detect a directed cycle in code</h3>
+    <p class="topic-tags"><span class="topic-tag">Coding</span><span class="topic-tag">Cycles</span><span class="topic-tag">Directed graphs</span><span class="topic-tag">DFS</span></p>
+    <p><a href="test_qmds/graph-cycles.qmd#directed-cycle-blocks">Assemble the recursive DFS function using node colours</a>.</p>
+  </article>
+  <article class="question-card" data-order="37" data-tags="coding cycles directed-graphs applications">
+    <h3>Around the world in 80 days</h3>
+    <p class="topic-tags"><span class="topic-tag">Coding</span><span class="topic-tag">Cycles</span><span class="topic-tag">Directed graphs</span><span class="topic-tag">Applications</span></p>
+    <p><a href="test_qmds/graph-cycles.qmd#around-the-world">Find a cycle in a network of one-way flights and decide how to break it</a>.</p>
+  </article>
+  <article class="question-card" data-order="38" data-tags="applications">
+    <h3>Model a cell tower network</h3>
+    <p class="topic-tags"><span class="topic-tag">Applications</span></p>
+    <p><a href="test_qmds/graph-applications.qmd#student-exercise-build-your-own-graph">Choose what each node in the network should represent</a>.</p>
+  </article>
+  <article class="question-card" data-order="39" data-tags="applications weighted-graphs">
+    <h3>Label the tower connections</h3>
+    <p class="topic-tags"><span class="topic-tag">Applications</span><span class="topic-tag">Weighted graphs</span></p>
+    <p><a href="test_qmds/graph-applications.qmd#tower-edges-question">Choose what information to store on each edge</a>.</p>
+  </article>
+  <article class="question-card" data-order="40" data-tags="applications directed-graphs undirected-graphs">
+    <h3>Choose the direction of tower links</h3>
+    <p class="topic-tags"><span class="topic-tag">Applications</span><span class="topic-tag">Directed graphs</span><span class="topic-tag">Undirected graphs</span></p>
+    <p><a href="test_qmds/graph-applications.qmd#tower-direction-question">Decide whether transmission between towers needs directed edges</a>.</p>
+  </article>
+  <article class="question-card" data-order="41" data-tags="applications connectivity undirected-graphs">
+    <h3>Connect all the towers</h3>
+    <p class="topic-tags"><span class="topic-tag">Applications</span><span class="topic-tag">Connectivity</span><span class="topic-tag">Undirected graphs</span></p>
+    <p><a href="test_qmds/graph-applications.qmd#tower-min-edges-question">Find the minimum number of edges needed to connect n towers</a>.</p>
+  </article>
+  <article class="question-card" data-order="42" data-tags="applications coding directed-graphs">
+    <h3>Find a UBC CPSC course path</h3>
+    <p class="topic-tags"><span class="topic-tag">Applications</span><span class="topic-tag">Coding</span><span class="topic-tag">Directed graphs</span></p>
+    <p><a href="test_qmds/graph-applications.qmd#find-course-path">Reconstruct a course sequence from shuffled prerequisite pairs</a>.</p>
   </article>
 </div>
 

@@ -3473,6 +3473,24 @@ button.ht-bag-chip.bdo-chip-back {
   accent-color: var(--coral);
 }
 
+.mc-question input[type="number"] {
+  display: block;
+  width: min(100%, 12rem);
+  margin: 0.75rem 0 0;
+  padding: 0.45rem 0.6rem;
+  color: var(--ink);
+  background: #fff;
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+
+.mc-question input[type="number"]:focus {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
 .mc-check {
   margin-top: 0.75rem;
   padding: 0.45rem 0.7rem;
@@ -3588,6 +3606,12 @@ button.ht-bag-chip.bdo-chip-back {
 .tag-connectivity { background: #ffd8e5; }
 .tag-search { background: #c9f2ec; }
 .tag-directed-graphs { background: #ffdcbc; }
+.tag-bfs { background: #cfeaff; }
+.tag-dfs { background: #e1dcff; }
+.tag-weighted-graphs { background: #fce7ac; }
+.tag-adjacency-matrices { background: #d8f3ef; }
+.tag-cycles { background: #fbd6e2; }
+.tag-applications { background: #dcf2cd; }
 
 .clear-tag-filters {
   background: var(--paper);

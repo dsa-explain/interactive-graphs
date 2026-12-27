@@ -188,6 +188,16 @@ export function mountStaticGraphView(container, data, options = {}) {
   const isTravelingEdge = (link) =>
     currentId != null &&
     [...neighbours].some((nb) => connects(link, currentId, nb));
+  function edgeLabelPosition(d) {
+    const dx = d.target.x - d.source.x;
+    const dy = d.target.y - d.source.y;
+    // Place labels beside the midpoint, perpendicular to the edge.
+    const offset = 12 / (Math.hypot(dx, dy) || 1);
+    return {
+      x: d.source.x + dx / 2 + dy * offset,
+      y: d.source.y + dy / 2 - dx * offset + 4,
+    };
+  }
 
   const edgeSel = edgeLayer
     .selectAll("g.gv-edge")
@@ -239,8 +249,8 @@ export function mountStaticGraphView(container, data, options = {}) {
     .append("text")
     .attr("class", "gv-edge-label")
     .attr("text-anchor", "middle")
-    .attr("x", (d) => (d.source.x + d.target.x) / 2)
-    .attr("y", (d) => (d.source.y + d.target.y) / 2 - 6)
+    .attr("x", (d) => edgeLabelPosition(d).x)
+    .attr("y", (d) => edgeLabelPosition(d).y)
     .text((d) => {
       if (d.label && d.label !== "") {
         return d.weight !== undefined && d.weight !== null && d.weight !== 1

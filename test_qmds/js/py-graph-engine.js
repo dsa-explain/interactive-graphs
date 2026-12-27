@@ -20,6 +20,7 @@ class Graph:
     def __init__(self):
         self.adj = {}
         self.node_attrs = {}
+        self.directed = False
 
     def add_node(self, node, **attrs):
         self.adj.setdefault(node, {})
@@ -30,7 +31,8 @@ class Graph:
         self.add_node(v)
         data = {"weight": weight, **attrs}
         self.adj[u][v] = data
-        self.adj[v][u] = data
+        if not self.directed:
+            self.adj[v][u] = data
 
     def nodes(self):
         return list(self.adj.keys())
@@ -40,7 +42,7 @@ class Graph:
         edges = []
         for u, nbrs in self.adj.items():
             for v, data in nbrs.items():
-                if (v, u) in seen:
+                if not self.directed and (v, u) in seen:
                     continue
                 seen.add((u, v))
                 edges.append({
@@ -58,6 +60,13 @@ class Graph:
 
 class NX:
     Graph = Graph
+
+class DiGraph(Graph):
+    def __init__(self):
+        super().__init__()
+        self.directed = True
+
+NX.DiGraph = DiGraph
 
 nx = NX()
 
