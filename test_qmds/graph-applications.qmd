@@ -194,3 +194,47 @@ towerMinEdgesQuestion.querySelector(".mc-check").addEventListener("click", () =>
 });
 ```
 
+## Coding exercise: Find a UBC CPSC course path {#find-course-path}
+
+Imagine a UBC CPSC student has a list of prerequisites. Can you reconstruct the sequence from the first course to the last?
+
+Write a Python function called `find_course_path(pairs)`. Each pair `[a, b]` represents a directed edge from course `a` to course `b`, so the student must take `a` before `b`. Return the course numbers as **a list of strings** in prerequisite order, from the first course to the last.
+
+The pairs form a single chain with at least one edge, no branches and no cycles. They can arrive **in any order**. This exercise uses UBC course numbers with fictional prerequisites.
+
+```python
+pairs = [["110", "121"], ["121", "210"], ["210", "213"],
+         ["213", "221"], ["221", "310"], ["310", "313"]]
+find_course_path(pairs)
+# ["110", "121", "210", "213", "221", "310", "313"]
+```
+
+For shuffled input such as `[["210", "213"], ["110", "210"]]`, the result is `["110", "210", "213"]`.
+
+::: {.callout-tip collapse="true"}
+## Hint
+
+Each course in this chain leads to at most one next course. Use a dictionary to store each directed edge, with the prerequisite as the key and the next course as its value.
+
+```python
+graph = {}
+for prerequisite, course in pairs:
+    graph[prerequisite] = course
+```
+
+For example, the pair `["110", "210"]` means that `graph["110"]` gives you `"210"`.
+
+Which course appears as a key but never as a value? Start there. How can you tell when you have reached the last course?
+:::
+
+<div id="course-path-editor"></div>
+<button type="button" id="course-check" class="ht-nav-btn">Check answer</button>
+<button type="button" id="course-reset" class="ht-nav-btn ht-nav-btn-ghost">Reset code</button>
+
+```{ojs}
+//| echo: false
+//| output: false
+import { mountCoursePath } from "./js/course-path.js";
+mountCoursePath()
+```
+

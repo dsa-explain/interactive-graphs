@@ -200,7 +200,8 @@ directedCycleViz = mountDirectedCycleCodeViz(document.querySelector("#directed-c
 ```
 
 
-Exercise: Around the world in 80 days (or is it?)
+### Exercise: Around the world in 80 days (or is it?) {#around-the-world}
+
 You are given a graph where each node is a country and each edge is a one-way flight. Check if there's a chance to get stuck in a cycle. If it is, return a set of nodes which should be reversed to break the cycle.
 
 <!-- code editor -->
