@@ -189,10 +189,13 @@ export function mountStaticGraphView(container, data, options = {}) {
     currentId != null &&
     [...neighbours].some((nb) => connects(link, currentId, nb));
   function edgeLabelPosition(d) {
-    const targetPosition = directed ? 0.72 : 0.5;
+    const dx = d.target.x - d.source.x;
+    const dy = d.target.y - d.source.y;
+    // Place labels beside the midpoint, perpendicular to the edge.
+    const offset = 12 / (Math.hypot(dx, dy) || 1);
     return {
-      x: d.source.x + (d.target.x - d.source.x) * targetPosition,
-      y: d.source.y + (d.target.y - d.source.y) * targetPosition - 6,
+      x: d.source.x + dx / 2 + dy * offset,
+      y: d.source.y + dy / 2 - dx * offset + 4,
     };
   }
 

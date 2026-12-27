@@ -150,13 +150,14 @@ towerDirectionQuestion.querySelector(".mc-check").addEventListener("click", () =
 ```
 You will notice that both of the choices above are actually correct. This will depend on the set up of the telecommunications company. If the company has a network where signals can only travel in one direction, then a directed graph is appropriate. If signals can travel in both directions, then an undirected graph is appropriate. It could also be the case that travel in either direction do not happen at the same speed, in which case a directed graph with different weights for each direction would be the better choice.
 
-In our case, we wll assume that the network is undirected, and that the speed of travel between two towers is the same in either direction.
+In our case, we will assume that the network is undirected, and that the speed of travel between two towers is the same in either direction. An undirected graph is appropriate here.
 
-Next, visualize the graph we have designed. 
-* The graph is *n* verticies
-* There are no self-loops (no edges from a vertex to itself)
-* There is at most one edge between any pair of verticies
-* The graph is connected (there is a path between any two verticies)
+Next, visualize the graph we have designed.
+
+- The graph has *n* vertices
+- There are no self-loops (no edges from a vertex to itself)
+- There is at most one edge between any pair of vertices 
+- The graph is connected (there is a path between any two vertices)
 
 As a function of *n*, what is the minimum possible number of edges in this graph? (Read the symbol "~" as "proportional to".)
 
@@ -196,11 +197,11 @@ towerMinEdgesQuestion.querySelector(".mc-check").addEventListener("click", () =>
 
 ## Coding exercise: Find a UBC CPSC course path {#find-course-path}
 
-Imagine a UBC CPSC student has a list of prerequisites. Can you reconstruct the sequence from the first course to the last?
+Let's go back to the example of a UBC CPSC student looking at course prerequisites. Can you reconstruct the sequence from the first course to the last from a list of prerequisite pairs?
 
 Write a Python function called `find_course_path(pairs)`. Each pair `[a, b]` represents a directed edge from course `a` to course `b`, so the student must take `a` before `b`. Return the course numbers as **a list of strings** in prerequisite order, from the first course to the last.
 
-The pairs form a single chain with at least one edge, no branches and no cycles. They can arrive **in any order**. This exercise uses UBC course numbers with fictional prerequisites.
+The pairs form a single chain with at least one edge, no branches and no cycles. They can arrive **in any order**. This exercise uses UBC course numbers with fictional prerequisites. Note that the graph this chain of prerequesists create is even simpler than our example graph seen above.
 
 ```python
 pairs = [["110", "121"], ["121", "210"], ["210", "213"],

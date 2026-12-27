@@ -75,7 +75,7 @@ dgView = mountStaticGraphView(
 );
 ```
 
-This graph looks similar to the directed graph, except that the edges have arrows! This represents **directed graphs**. In a directed graph, the edges have a specifieddirection. So, even though `A` and `B` are connected like before, you can only travel from `A` to `B`, not from `B` to `A`. The same is true for the edge between `B` and `C`.
+This graph looks similar to the directed graph, except that the edges have arrows! This represents **directed graphs**. In a directed graph, the edges have a specified direction. So, even though `A` and `B` are connected like before, you can only travel from `A` to `B`, not from `B` to `A`. The same is true for the edge between `B` and `C`.
 
 A few examples of directed graphs are social networks, where people follow each other who don't necessarily follow back, and the World Wide Web, where web pages link to each other but not necessarily in both directions.
 
@@ -227,7 +227,7 @@ weightedDirectedView = mountStaticGraphView(
 );
 ```
 
-A directed weighted graph combines both ideas: each edge has a direction and a numeric weight. The edge `A → B` with weight `3` only applies in one direction, it is not possible to travel from `B` to `A` using that edge. 
+The edge `A → B` with weight `3` only applies in one direction, it is not possible to travel from `B` to `A` using that edge. 
 
 An example of a directed weighted graph is a flight map, where the edges represent flights and the weights represent the cost of the flight. The cost from `A` to `B` may be different than the cost from `B` to `A`, and there may not even be a flight in one direction.
 
